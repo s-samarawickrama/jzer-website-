@@ -1,71 +1,170 @@
 import React from 'react';
 
-const ScissorsIcon = ({ size = 22 }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" height={size} width={size}>
-    <circle cx="6" cy="6" r="3"></circle>
-    <circle cx="6" cy="18" r="3"></circle>
-    <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
-    <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
-    <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
-  </svg>
-);
-
-const servicesList = [
+const jzerExperience = [
   {
-    name: 'Hair Cut',
-    price: '500 LKR',
-    desc: 'any style, incl. full head shave'
+    name: "The Classic",
+    includes: "Haircut + Beard",
+    price: "900"
   },
   {
-    name: 'Beard Trim',
-    price: '300 LKR',
-    desc: 'sharp line up, shaping & conditioning'
+    name: "The Refresh",
+    includes: "Haircut + Beard + Wash",
+    price: "1,200"
   },
   {
-    name: 'Hair & Beard',
-    price: '700 LKR',
-    desc: 'Includes a complimentary 5-min massage'
+    name: "The Signature",
+    includes: "Haircut + Beard + Full Massage (20 Minutes)",
+    price: "1,800"
   },
   {
-    name: 'Head Massage (20 Mins)',
-    price: '800 LKR',
-    desc: 'A full, dedicated relaxation treatment'
-  },
-  {
-    name: 'Hair Dyeing + Hair Cut',
-    price: '900 LKR',
-    desc: 'Hair Dyeing (Grey Coverage) with Hair Cut'
-  },
-  {
-    name: 'Premium Package',
-    price: '1500 LKR',
-    desc: 'Hair Cut + Beard Trim + Head & Shoulder Massage',
-    popular: true
+    name: "The Ultimate",
+    includes: "Haircut + Beard + Full Massage (20 Minutes) + Wash",
+    price: "2,000"
   }
+];
+
+const gentlemenClub = [
+  { name: "Haircut", price: "600" },
+  { name: "Fade Cut", price: "800" },
+  { name: "Scissor Cut", price: "800" },
+  { name: "School Cut", price: "500" },
+  { name: "Beard Trim", price: "400" },
+  { name: "Beard Outline", price: "400" },
+  { name: "Hair Setting + Wash", price: "1,000" }
+];
+
+const greyCoverage = [
+  { name: "Black Hair Dye", desc: "(Grey Hair Coverage)", price: "600" },
+  { name: "Haircut + Black Hair Dye", price: "1,200" },
+  { name: "Haircut + Black Hair Dye + Wash", price: "1,500" }
+];
+
+const massageServices = [
+  { name: "Head Massage", desc: "(7 Minutes)", price: "500" },
+  { name: "Full Massage – Head, Shoulder & Back", desc: "(20 Minutes)", price: "1,200" }
+];
+
+const ladiesLounge = [
+  { name: "Haircut + Wash + Setting", desc: "(Any Hair Length)", price: "4,500" }
 ];
 
 const Services = () => {
   return (
     <section id="services">
-      <span className="sec-label">What We Offer</span>
-      <h2 className="sec-title">Crafted Services</h2>
-      <div className="menu-grid">
-        {servicesList.map((svc, idx) => (
-          <div key={idx} className={`menu-card menu-row ${svc.popular ? 'premium-card premium-row' : ''}`}>
-            <span className="menu-icon"><ScissorsIcon size={22} /></span>
-            <div className="menu-content">
-              <div className="menu-title-row">
-                <span className="menu-name">
-                  {svc.name}
-                  {svc.popular && <span className="popular-badge">Most Popular</span>}
-                </span>
-                <div className="menu-dots"></div>
-                <span className="menu-price">{svc.price}</span>
+      <div className="editorial-main-header">
+        <span className="editorial-sub-tag">WHAT WE OFFER</span>
+        <h2 className="editorial-main-title">CRAFTED SERVICES</h2>
+        <div className="editorial-gold-bar"></div>
+      </div>
+
+      <div className="services-glass-panel">
+        <div className="services-magazine-layout">
+          {/* Column 1: Experience & Gentlemen */}
+          <div className="menu-col col-left">
+            {/* 1. THE JZER EXPERIENCE */}
+            <div className="menu-group-block">
+              <div className="group-header">
+                <h3 className="group-title">THE JZER EXPERIENCE</h3>
+                <span className="group-sub">Signature Grooming Packages</span>
               </div>
-              <div className="menu-desc">{svc.desc}</div>
+              <div className="group-items-stack">
+                {jzerExperience.map((item, idx) => (
+                  <div key={idx} className="service-light-row">
+                    <div className="row-left-content">
+                      <span className="row-name">{item.name}</span>
+                      {item.includes && <span className="row-desc">{item.includes}</span>}
+                    </div>
+                    <span className="row-price">{item.price}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="menu-group-divider"></div>
+
+            {/* 2. THE GENTLEMEN'S CLUB */}
+            <div className="menu-group-block">
+              <div className="group-header">
+                <h3 className="group-title">THE GENTLEMEN'S CLUB</h3>
+                <span className="group-sub">Individual Grooming Services</span>
+              </div>
+              <div className="group-items-stack">
+                {gentlemenClub.map((item, idx) => (
+                  <div key={idx} className="service-light-row">
+                    <div className="row-left-content">
+                      <span className="row-name">{item.name}</span>
+                    </div>
+                    <span className="row-price">{item.price}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        ))}
+
+          {/* Column 2: Grey Coverage, Massage, Ladies */}
+          <div className="menu-col col-right">
+            {/* 3. GREY HAIR COVERAGE */}
+            <div className="menu-group-block">
+              <div className="group-header">
+                <h3 className="group-title">GREY HAIR COVERAGE</h3>
+                <span className="group-sub">Black Hair Dye Services</span>
+              </div>
+              <div className="group-items-stack">
+                {greyCoverage.map((item, idx) => (
+                  <div key={idx} className="service-light-row">
+                    <div className="row-left-content">
+                      <span className="row-name">{item.name}</span>
+                      {item.desc && <span className="row-desc">{item.desc}</span>}
+                    </div>
+                    <span className="row-price">{item.price}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="menu-group-divider"></div>
+
+            {/* 4. MASSAGE & RELAXATION */}
+            <div className="menu-group-block">
+              <div className="group-header">
+                <h3 className="group-title">MASSAGE & RELAXATION</h3>
+                <span className="group-sub">Therapeutic Tension Relief</span>
+              </div>
+              <div className="group-items-stack">
+                {massageServices.map((item, idx) => (
+                  <div key={idx} className="service-light-row">
+                    <div className="row-left-content">
+                      <span className="row-name">{item.name}</span>
+                      {item.desc && <span className="row-desc">{item.desc}</span>}
+                    </div>
+                    <span className="row-price">{item.price}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="menu-group-divider"></div>
+
+            {/* 5. LADIES' LOUNGE */}
+            <div className="menu-group-block">
+              <div className="group-header">
+                <h3 className="group-title">LADIES' LOUNGE</h3>
+                <span className="group-sub">Dedicated Women's Styling</span>
+              </div>
+              <div className="group-items-stack">
+                {ladiesLounge.map((item, idx) => (
+                  <div key={idx} className="service-light-row">
+                    <div className="row-left-content">
+                      <span className="row-name">{item.name}</span>
+                      {item.desc && <span className="row-desc">{item.desc}</span>}
+                    </div>
+                    <span className="row-price">{item.price}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

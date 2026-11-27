@@ -6,8 +6,8 @@ const FounderStory = () => {
       <div className="founder-g">
         <div className="founder-img-wrapper">
           <img 
-            src="/Gemini_Generated_Image_rurdhcrurdhcrurd 3.png" 
-            alt="Founder Craftsmanship" 
+            src="/founder-vision.png" 
+            alt="Jayathu Sanka - Founder of JZER Salon" 
             className="founder-real-img"
           />
         </div>
@@ -15,17 +15,24 @@ const FounderStory = () => {
           <span className="sec-label">The Vision</span>
           <h2 className="sec-title-left">The Story Behind JZER</h2>
           <p className="founder-p">
-            "JZER was built on a simple principle: do it properly, or don't do it at all. With a background in Computer Science from UCSC, I had other paths open to me. I chose this one.
+            "Every great brand has a beginning. JZER was born from a simple idea to create a space where beauty, grooming, and personal care come together in a way that feels distinctly elevated.
           </p>
           <p className="founder-p">
-            That mindset shows in the work. Every fade, every line, every detail is handled with the same precision that shaped my education. No shortcuts, no guesswork.
+            With a degree in Computer Science from the University of Colombo School of Computing (UCSC), I have always valued precision, creativity, and obsessive attention to detail. Those same qualities shaped my journey and inspired me to craft a salon experience that goes far beyond expectations.
           </p>
           <p className="founder-p">
-            This is the standard JZER runs on: sharp, deliberate, and done right, every time."
+            More than just a cut or a style, JZER is about how you feel. A place to take a moment for yourself, enjoy genuine care, and leave feeling your absolute best. <strong style={{ color: '#ffffff', fontWeight: 700 }}>Where every detail matters.</strong>"
           </p>
           <div className="signature">
             <div className="sig-line"></div>
-            <span>&mdash; Founder, JZER</span>
+            <div>
+              <div style={{ fontFamily: "'Cinzel', serif", color: 'var(--butter)', fontSize: '1.05rem', fontWeight: 600, letterSpacing: '0.04em' }}>
+                Jayathu Sanka
+              </div>
+              <div style={{ fontSize: '0.78rem', color: 'rgba(255, 255, 255, 0.55)', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '2px' }}>
+                Founder, JZER &bull; UCSC Alumnus
+              </div>
+            </div>
           </div>
         </div>
       </div>

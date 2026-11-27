@@ -3,16 +3,16 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const slides = [
   {
-    image: '/JEWEL OF YOUR BEAUTY (1).png',
-    title: 'The Signature Cut',
-    category: 'Master Styling',
-    desc: 'Tailored specifically to your face structure and personal aesthetic.'
-  },
-  {
-    image: '/JEWEL_OF_YOUR_BEAUTY_(4)_(1) (3).png',
+    image: '/gallery-atmosphere.jpg',
     title: 'The Luxury Studio',
     category: 'Atmosphere',
     desc: 'An opulent, focused environment designed for pure relaxation.'
+  },
+  {
+    image: '/gallery-signature-cut.jpg',
+    title: 'The Signature Cut',
+    category: 'Master Styling',
+    desc: 'Tailored specifically to your face structure and personal aesthetic.'
   },
   {
     image: '/Gemini_Generated_Image_rurdhcrurdhcrurd 2.png',
@@ -102,9 +102,6 @@ const Gallery = () => {
                 <span className="gallery-badge">{slide.category}</span>
                 <h3 className="gallery-slide-title">{slide.title}</h3>
                 <p className="gallery-slide-desc">{slide.desc}</p>
-              </div>
-              <div className="gallery-counter">
-                0{idx + 1} / 0{slides.length}
               </div>
             </div>
           ))}

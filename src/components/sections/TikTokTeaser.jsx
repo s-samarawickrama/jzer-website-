@@ -54,8 +54,8 @@ const TikTokTeaser = () => {
       </div>
       
       <div className="cta-row" style={{ marginTop: '24px', opacity: 1, animation: 'none' }}>
-        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" className="btn-p">
-          Follow us on TikTok
+        <a href="https://www.tiktok.com/@jzer_salon" target="_blank" rel="noopener noreferrer" className="btn-p">
+          Follow us on TikTok (@jzer_salon)
         </a>
       </div>
     </section>

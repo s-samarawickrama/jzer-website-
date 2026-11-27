@@ -17,7 +17,15 @@ const Navbar = () => {
       </div>
 
       <div className="nav-actions">
-        <button className="btn-book">Book Now</button>
+        <a 
+          href="https://wa.me/94781468851?text=Hello%20JZER%20Salon,%20I%20would%20like%20to%20book%20an%20appointment." 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="btn-book" 
+          style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
+        >
+          Book Now
+        </a>
         <button className="mobile-menu-btn" onClick={() => setIsOpen(!isOpen)}>
           {isOpen ? <X size={24} color="#fff" /> : <Menu size={24} color="#fff" />}
         </button>

@@ -5,7 +5,7 @@ const Hero = () => {
     <section id="hero">
       <div className="hero-banner-wrap">
         <picture>
-          <source media="(max-width: 768px)" srcSet="/hero-banner.jpg" />
+          <source media="(max-width: 768px)" srcSet="/hero-banner-mobile.jpg" />
           <img src="/hero-banner.jpg" alt="JZER Salon Hero" className="hero-banner-img" />
         </picture>
         <div className="hero-vignette-overlay"></div>
@@ -19,7 +19,14 @@ const Hero = () => {
         <div className="hero-slogan">JEWEL OF YOUR BEAUTY</div>
         <div className="cta-row">
           <a href="#services" className="btn-p">Explore Services</a>
-          <a href="#contact" className="btn-g">Book Your Experience</a>
+          <a 
+            href="https://wa.me/94781468851?text=Hello%20JZER%20Salon,%20I%20would%20like%20to%20book%20an%20appointment." 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="btn-g"
+          >
+            Book Your Experience
+          </a>
         </div>
       </div>
     </section>
