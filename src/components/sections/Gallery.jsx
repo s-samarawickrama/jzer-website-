@@ -21,7 +21,7 @@ const slides = [
     desc: 'Crisp fades, straight-razor lines, and hot towel treatments.'
   },
   {
-    image: '/Gemini_Generated_Image_rurdhcrurdhcrurd 3.png',
+    image: '/gallery-craftsmanship.jpg',
     title: 'Texture & Finishing',
     category: 'Craftsmanship',
     desc: 'Modern volume, directional texture, and enduring hold.'
