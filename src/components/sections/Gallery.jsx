@@ -15,7 +15,7 @@ const slides = [
     desc: 'Tailored specifically to your face structure and personal aesthetic.'
   },
   {
-    image: '/Gemini_Generated_Image_rurdhcrurdhcrurd 2.png',
+    image: '/gallery-beard.jpg',
     title: 'Beard Sculpting & Contour',
     category: 'Sharp Details',
     desc: 'Crisp fades, straight-razor lines, and hot towel treatments.'
