@@ -473,6 +473,8 @@ section {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  line-height: 1.4;
   transition: all .3s;
   box-shadow: 0 4px 18px rgba(245, 217, 122, .3);
 }
@@ -498,6 +500,8 @@ section {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  line-height: 1.4;
   backdrop-filter: blur(10px);
   transition: all .3s;
 }
@@ -1797,6 +1801,25 @@ footer p {
   
   .gallery-slide-title {
     font-size: 1.2rem;
+  }
+
+  .cta-row {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 0 16px !important;
+  }
+
+  .btn-p,
+  .btn-g {
+    text-align: center !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 12px 22px !important;
+    max-width: 90vw !important;
+    line-height: 1.45 !important;
   }
 
   #cursor, .cursor-spark {
