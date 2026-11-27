@@ -27,10 +27,10 @@ const slides = [
     desc: 'Modern volume, directional texture, and enduring hold.'
   },
   {
-    image: '/hero-banner.jpg',
-    title: 'The JZER Standard',
-    category: 'Editorial',
-    desc: 'Sharp, deliberate, and executed with obsessive precision.'
+    image: '/gallery-wash.jpg',
+    title: 'The Scalp Ritual',
+    category: 'Relaxation',
+    desc: 'Therapeutic scalp massage, deep cleansing wash, and rejuvenating care.'
   }
 ];
 
