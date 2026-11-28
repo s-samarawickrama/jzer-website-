@@ -60,6 +60,28 @@ const Services = () => {
       </div>
 
       <div className="services-glass-panel">
+        {/* Top Full-Width Section: Ladies' Lounge */}
+        <div className="menu-group-block">
+          <div className="group-header">
+            <h3 className="group-title">LADIES' LOUNGE</h3>
+            <span className="group-sub">Dedicated Women's Styling</span>
+          </div>
+          <div className="group-items-stack">
+            {ladiesLounge.map((item, idx) => (
+              <div key={idx} className="service-light-row">
+                <div className="row-left-content">
+                  <span className="row-name">{item.name}</span>
+                  {item.desc && <span className="row-desc">{item.desc}</span>}
+                </div>
+                <span className="row-price">{item.price}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="services-section-divider"></div>
+
+        {/* Bottom 2-Column Section */}
         <div className="services-magazine-layout">
           {/* Column 1: Experience & Gentlemen */}
           <div className="menu-col col-left">
@@ -103,7 +125,7 @@ const Services = () => {
             </div>
           </div>
 
-          {/* Column 2: Grey Coverage, Massage, Ladies */}
+          {/* Column 2: Grey Coverage & Massage */}
           <div className="menu-col col-right">
             {/* 3. GREY HAIR COVERAGE */}
             <div className="menu-group-block">
@@ -134,27 +156,6 @@ const Services = () => {
               </div>
               <div className="group-items-stack">
                 {massageServices.map((item, idx) => (
-                  <div key={idx} className="service-light-row">
-                    <div className="row-left-content">
-                      <span className="row-name">{item.name}</span>
-                      {item.desc && <span className="row-desc">{item.desc}</span>}
-                    </div>
-                    <span className="row-price">{item.price}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="menu-group-divider"></div>
-
-            {/* 5. LADIES' LOUNGE */}
-            <div className="menu-group-block">
-              <div className="group-header">
-                <h3 className="group-title">LADIES' LOUNGE</h3>
-                <span className="group-sub">Dedicated Women's Styling</span>
-              </div>
-              <div className="group-items-stack">
-                {ladiesLounge.map((item, idx) => (
                   <div key={idx} className="service-light-row">
                     <div className="row-left-content">
                       <span className="row-name">{item.name}</span>
