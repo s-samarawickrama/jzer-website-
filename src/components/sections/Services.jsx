@@ -37,8 +37,8 @@ const greyCoverage = [
   { name: "Black Hair Dye", desc: "(Grey Hair Coverage)", price: "600" },
   { name: "Haircut + Black Hair Dye", price: "1,200" },
   { name: "Haircut + Black Hair Dye + Wash", price: "1,500" },
-  { name: "Beard Trim + Black Hair Dye", price: "900" },
-  { name: "Beard Trim + Black Hair Dye + Wash", price: "1,200" }
+  { name: "Beard Cut + Beard Dye", price: "900" },
+  { name: "Beard Cut + Beard Dye + Wash", price: "1,200" }
 ];
 
 const massageServices = [
