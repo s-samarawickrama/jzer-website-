@@ -812,6 +812,24 @@ section {
   text-shadow: 0 0 12px rgba(245, 217, 122, 0.85), 0 0 24px rgba(245, 217, 122, 0.45) !important;
 }
 
+.services-panel-footer {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.services-currency-note {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
 @media (max-width: 900px) {
   .services-magazine-layout {
     grid-template-columns: 1fr;

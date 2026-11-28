@@ -167,6 +167,10 @@ const Services = () => {
             </div>
           </div>
         </div>
+
+        <div className="services-panel-footer">
+          <span className="services-currency-note">ALL PRICES IN LKR</span>
+        </div>
       </div>
     </section>
   );
