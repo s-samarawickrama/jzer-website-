@@ -34,7 +34,7 @@ const TikTokTeaser = () => {
         {videos.map((vid, i) => (
           <a 
             key={i} 
-            href="https://www.tiktok.com/@jzer_salon" 
+            href="https://www.tiktok.com/@jzersalon" 
             target="_blank" 
             rel="noopener noreferrer" 
             className="tiktok-item"
@@ -61,8 +61,8 @@ const TikTokTeaser = () => {
       </div>
       
       <div className="cta-row" style={{ marginTop: '24px', opacity: 1, animation: 'none' }}>
-        <a href="https://www.tiktok.com/@jzer_salon" target="_blank" rel="noopener noreferrer" className="btn-p">
-          Follow us on TikTok (@jzer_salon)
+        <a href="https://www.tiktok.com/@jzersalon" target="_blank" rel="noopener noreferrer" className="btn-p">
+          Follow us on TikTok (@jzersalon)
         </a>
       </div>
     </section>
