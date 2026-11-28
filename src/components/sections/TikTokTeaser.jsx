@@ -5,7 +5,7 @@ const videos = [
     title: 'Precision Mid-Fade Transformation',
     views: '142K',
     tag: '#BarberCraft',
-    bg: '/tiktok-mid-fade.jpg'
+    bg: '/Gemini_Generated_Image_rurdhcrurdhcrurd 2.png'
   },
   {
     title: 'Textured Crop & Beard Sculpt',
@@ -17,7 +17,7 @@ const videos = [
     title: 'The JZER VIP Experience & Scalp Care',
     views: '98K',
     tag: '#LuxurySalon',
-    bg: '/tiktok-vip-experience.jpg'
+    bg: '/JEWEL_OF_YOUR_BEAUTY_(4)_(1) (3).png'
   }
 ];
 
