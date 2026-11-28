@@ -67,7 +67,7 @@ const Services = () => {
             <div className="menu-group-block">
               <div className="group-header">
                 <h3 className="group-title">THE JZER EXPERIENCE</h3>
-                <span className="group-sub">Signature Grooming Packages</span>
+                <span className="group-sub">Signature Men's Grooming Packages</span>
               </div>
               <div className="group-items-stack">
                 {jzerExperience.map((item, idx) => (
