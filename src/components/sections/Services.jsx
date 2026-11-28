@@ -68,7 +68,7 @@ const Services = () => {
           </div>
           <div className="group-items-stack">
             {ladiesLounge.map((item, idx) => (
-              <div key={idx} className="service-light-row">
+              <div key={idx} className="service-light-row ladies-light-row">
                 <div className="row-left-content">
                   <span className="row-name">{item.name}</span>
                   {item.desc && <span className="row-desc">{item.desc}</span>}
@@ -81,6 +81,14 @@ const Services = () => {
 
         <div className="services-section-divider"></div>
 
+        {/* Section 2: Men's Manor */}
+        <div className="menu-group-block mens-manor-header">
+          <div className="group-header">
+            <h3 className="group-title">MEN'S MANOR</h3>
+            <span className="group-sub">Dedicated Men's Grooming</span>
+          </div>
+        </div>
+
         {/* Bottom 2-Column Section */}
         <div className="services-magazine-layout">
           {/* Column 1: Experience & Gentlemen */}
@@ -89,7 +97,7 @@ const Services = () => {
             <div className="menu-group-block">
               <div className="group-header">
                 <h3 className="group-title">THE JZER EXPERIENCE</h3>
-                <span className="group-sub">Signature Men's Grooming Packages</span>
+                <span className="group-sub">Signature Grooming Packages</span>
               </div>
               <div className="group-items-stack">
                 {jzerExperience.map((item, idx) => (

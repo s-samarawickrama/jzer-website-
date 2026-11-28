@@ -816,7 +816,15 @@ section {
   width: 100%;
   height: 1px;
   background: rgba(255, 255, 255, 0.08);
-  margin: 28px 0 32px;
+  margin: 28px 0 24px;
+}
+
+.mens-manor-header {
+  margin-bottom: 20px;
+}
+
+.ladies-light-row {
+  max-width: calc((100% - 48px) / 2 - 48px);
 }
 
 .services-panel-footer {
@@ -838,6 +846,10 @@ section {
 }
 
 @media (max-width: 900px) {
+  .ladies-light-row {
+    max-width: 100%;
+  }
+
   .services-magazine-layout {
     grid-template-columns: 1fr;
     gap: 32px;
