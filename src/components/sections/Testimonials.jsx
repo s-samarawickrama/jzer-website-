@@ -135,10 +135,6 @@ const Testimonials = () => {
               <div className="stars">
                 {'★'.repeat(rev.rating || 5)}
               </div>
-              <div className="google-badge-tag" title="Verified Google Review">
-                <GoogleGIcon />
-                <span>Google</span>
-              </div>
             </div>
 
             <p className="quote">"{rev.text}"</p>
