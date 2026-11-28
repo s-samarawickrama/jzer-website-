@@ -32,7 +32,14 @@ const TikTokTeaser = () => {
       
       <div className="tiktok-grid">
         {videos.map((vid, i) => (
-          <div key={i} className="tiktok-item">
+          <a 
+            key={i} 
+            href="https://www.tiktok.com/@jzer_salon" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="tiktok-item"
+            style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
+          >
             <img src={vid.bg} alt={vid.title} className="tiktok-thumb-img" />
             <div className="tiktok-overlay-content">
               <div className="tiktok-views-pill">
@@ -49,7 +56,7 @@ const TikTokTeaser = () => {
                 <p className="tiktok-card-title">{vid.title}</p>
               </div>
             </div>
-          </div>
+          </a>
         ))}
       </div>
       
