@@ -11,13 +11,13 @@ const videos = [
     title: 'Textured Crop & Beard Sculpt',
     views: '289K',
     tag: '#MensGrooming',
-    bg: '/hero-banner.jpg'
+    bg: '/Gemini_Generated_Image_rurdhcrurdhcrurd 2.png'
   },
   {
     title: 'The JZER VIP Experience & Scalp Care',
     views: '98K',
     tag: '#LuxurySalon',
-    bg: '/JEWEL_OF_YOUR_BEAUTY_(4)_(1) (3).png'
+    bg: '/Gemini_Generated_Image_rurdhcrurdhcrurd 2.png'
   }
 ];
 
