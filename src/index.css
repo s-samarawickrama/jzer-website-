@@ -1810,15 +1810,26 @@ footer p {
     padding: 0 16px;
     box-sizing: border-box;
   }
+  .nav-actions {
+    gap: 12px;
+  }
   .mobile-menu-btn {
     display: flex !important;
     align-items: center;
     justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none;
+    cursor: pointer;
     color: #fff !important;
+    margin-right: -4px; /* Optically aligns the stroke end to the exact 16px right margin */
   }
   .mobile-menu-btn svg {
     stroke: #fff !important;
     color: #fff !important;
+    display: block;
   }
   .nav-links {
     position: fixed;
@@ -1880,10 +1891,15 @@ footer p {
     text-shadow: 0 0 10px rgba(245, 230, 168, 0.4) !important;
   }
   .btn-book {
-    padding: 8px 14px;
-    font-size: 0.7rem;
+    padding: 0 14px;
+    height: 32px;
+    font-size: 0.72rem;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     line-height: 1;
+    letter-spacing: 0.1em;
   }
 
   #hero {

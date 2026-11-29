@@ -26,8 +26,12 @@ const Navbar = () => {
         >
           Book Now
         </a>
-        <button className="mobile-menu-btn" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X size={24} color="#fff" /> : <Menu size={24} color="#fff" />}
+        <button 
+          className="mobile-menu-btn" 
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle Navigation Menu"
+        >
+          {isOpen ? <X size={22} strokeWidth={2.4} color="#fff" /> : <Menu size={22} strokeWidth={2.4} color="#fff" />}
         </button>
       </div>
     </nav>
