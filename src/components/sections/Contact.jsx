@@ -2,11 +2,73 @@ import React, { useState } from 'react';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', contact: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Security Sanitizer: Strips out HTML/script tags and control characters
+  const sanitize = (str) => {
+    return str
+      .replace(/[<>]/g, '')
+      .replace(/[\x00-\x1F\x7F]/g, '');
+  };
+
+  const validate = () => {
+    const errs = {};
+    const trimmedName = formData.name.trim();
+    const trimmedContact = formData.contact.trim();
+    const trimmedMessage = formData.message.trim();
+
+    // 1. Name validation (2 - 60 chars)
+    if (!trimmedName || trimmedName.length < 2) {
+      errs.name = 'Please enter your full name (at least 2 characters).';
+    } else if (trimmedName.length > 60) {
+      errs.name = 'Name must be 60 characters or less.';
+    }
+
+    // 2. Contact validation (Phone or Email)
+    if (!trimmedContact) {
+      errs.contact = 'Please provide a valid phone number or email.';
+    } else {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phoneDigits = trimmedContact.replace(/[\s\-\(\)\+]/g, '');
+      const isPhone = /^\d{7,15}$/.test(phoneDigits);
+      const isEmail = emailRegex.test(trimmedContact);
+
+      if (!isPhone && !isEmail) {
+        errs.contact = 'Please enter a valid phone number (e.g. 078 146 8851) or email.';
+      }
+    }
+
+    // 3. Message validation (5 - 500 chars)
+    if (!trimmedMessage || trimmedMessage.length < 5) {
+      errs.message = 'Please enter your message or booking inquiry (at least 5 characters).';
+    } else if (trimmedMessage.length > 500) {
+      errs.message = 'Message must be 500 characters or less.';
+    }
+
+    setErrors(errs);
+    return Object.keys(errs).length === 0;
+  };
 
   const handleWhatsAppSubmit = (e) => {
     e.preventDefault();
-    const text = `Hello JZER Salon! My name is ${formData.name || 'a customer'}.${formData.contact ? ` (Contact: ${formData.contact})` : ''} ${formData.message ? `\n\nInquiry: ${formData.message}` : '\n\nI would like to book an appointment.'}`;
-    window.open(`https://wa.me/94781468851?text=${encodeURIComponent(text)}`, '_blank');
+    if (isSubmitting) return;
+
+    if (!validate()) return;
+
+    setIsSubmitting(true);
+
+    const safeName = sanitize(formData.name.trim());
+    const safeContact = sanitize(formData.contact.trim());
+    const safeMessage = sanitize(formData.message.trim());
+
+    const text = `Hello JZER Salon! My name is ${safeName}.${safeContact ? ` (Contact: ${safeContact})` : ''} \n\nInquiry: ${safeMessage}`;
+    window.open(`https://wa.me/94781468851?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+
+    // Anti-spam debounce cooldown (3 seconds)
+    setTimeout(() => {
+      setIsSubmitting(false);
+    }, 3000);
   };
 
   return (
@@ -97,37 +159,67 @@ const Contact = () => {
         </div>
         
         <div className="contact-form-wrapper">
-          <form className="contact-form" onSubmit={handleWhatsAppSubmit}>
+          <form className="contact-form" onSubmit={handleWhatsAppSubmit} noValidate>
             <div className="form-group">
               <input 
                 type="text" 
                 placeholder="Full Name" 
-                className="form-input" 
+                className={`form-input ${errors.name ? 'input-error' : ''}`} 
                 value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                maxLength={60}
+                onChange={(e) => {
+                  setFormData({ ...formData, name: sanitize(e.target.value) });
+                  if (errors.name) setErrors({ ...errors, name: null });
+                }}
                 required 
               />
+              {errors.name && <span className="form-error-text">{errors.name}</span>}
             </div>
+
             <div className="form-group">
               <input 
                 type="text" 
-                placeholder="Email or Phone Number" 
-                className="form-input" 
+                placeholder="Email or Phone Number (e.g. 078 146 8851)" 
+                className={`form-input ${errors.contact ? 'input-error' : ''}`} 
                 value={formData.contact}
-                onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
+                maxLength={80}
+                onChange={(e) => {
+                  setFormData({ ...formData, contact: sanitize(e.target.value) });
+                  if (errors.contact) setErrors({ ...errors, contact: null });
+                }}
                 required 
               />
+              {errors.contact && <span className="form-error-text">{errors.contact}</span>}
             </div>
+
             <div className="form-group">
               <textarea 
                 placeholder="Tell us what you need &mdash; a booking, a question, anything." 
-                className="form-input form-textarea" 
+                className={`form-input form-textarea ${errors.message ? 'input-error' : ''}`} 
                 value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                maxLength={500}
+                onChange={(e) => {
+                  setFormData({ ...formData, message: sanitize(e.target.value) });
+                  if (errors.message) setErrors({ ...errors, message: null });
+                }}
                 required
               ></textarea>
+              <div className="form-counter-row">
+                {errors.message ? (
+                  <span className="form-error-text">{errors.message}</span>
+                ) : <span />}
+                <span className="form-counter-text">{formData.message.length}/500</span>
+              </div>
             </div>
-            <button type="submit" className="btn-p form-submit">Send via WhatsApp</button>
+
+            <button 
+              type="submit" 
+              className="btn-p form-submit"
+              disabled={isSubmitting}
+              style={{ opacity: isSubmitting ? 0.7 : 1, cursor: isSubmitting ? 'wait' : 'pointer' }}
+            >
+              {isSubmitting ? 'Connecting to WhatsApp...' : 'Send via WhatsApp'}
+            </button>
             <p className="form-note">Instantly connects you with JZER Salon WhatsApp Business.</p>
           </form>
         </div>

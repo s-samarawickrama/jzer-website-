@@ -1509,6 +1509,35 @@ section {
   margin-top: 6px;
 }
 
+.form-input.input-error {
+  border-color: rgba(239, 68, 68, 0.75) !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.25) !important;
+}
+
+.form-error-text {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  color: #f87171;
+  margin-top: 5px;
+  letter-spacing: 0.02em;
+}
+
+.form-counter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.form-counter-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.70rem;
+  color: rgba(220, 220, 220, 0.4);
+  letter-spacing: 0.04em;
+  margin-left: auto;
+}
+
 /* ── Footer ── */
 footer {
   padding: 44px 32px 24px;

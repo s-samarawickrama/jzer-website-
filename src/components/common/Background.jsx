@@ -3,8 +3,10 @@ import { Canvas } from '@react-three/fiber';
 import { Environment, OrbitControls, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 
+const isMobileDevice = typeof window !== 'undefined' && window.innerWidth <= 768;
+
 const Scene = () => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [isMobile, setIsMobile] = useState(isMobileDevice);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth <= 768);
@@ -12,13 +14,20 @@ const Scene = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const texture = useTexture('/mr0rk52y.png'); 
-  texture.mapping = THREE.EquirectangularReflectionMapping;
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.generateMipmaps = false;
-  texture.minFilter = THREE.LinearFilter;
-  texture.magFilter = THREE.LinearFilter;
-  texture.needsUpdate = true;
+  // Desktop uses the full 8K master texture. Mobile uses 2K texture to stay within mobile GPU memory limits and prevent crashes.
+  const textureUrl = isMobile ? '/mr0rk52y-mobile.jpg' : '/mr0rk52y.png';
+  const texture = useTexture(textureUrl); 
+
+  useEffect(() => {
+    if (texture) {
+      texture.mapping = THREE.EquirectangularReflectionMapping;
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.generateMipmaps = false;
+      texture.minFilter = THREE.LinearFilter;
+      texture.magFilter = THREE.LinearFilter;
+      texture.needsUpdate = true;
+    }
+  }, [texture]);
 
   return (
     <>
