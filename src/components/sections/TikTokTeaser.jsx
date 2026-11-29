@@ -1,4 +1,5 @@
 import React from 'react';
+import { useActiveScrollCard } from '../../hooks/useActiveScrollCard';
 
 const videos = [
   {
@@ -22,6 +23,8 @@ const videos = [
 ];
 
 const TikTokTeaser = () => {
+  const [activeIndex, containerRef, setActiveIndex] = useActiveScrollCard(videos.length);
+
   return (
     <section id="tiktok-teaser">
       <span className="sec-label">Watch the Craft</span>
@@ -30,14 +33,15 @@ const TikTokTeaser = () => {
         New cuts, new styles, new content &mdash; every week.
       </p>
       
-      <div className="tiktok-grid">
+      <div className="tiktok-grid" ref={containerRef}>
         {videos.map((vid, i) => (
           <a 
             key={i} 
             href="https://www.tiktok.com/@jzersalon" 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="tiktok-item"
+            className={`tiktok-item ${activeIndex === i ? 'is-active' : ''}`}
+            onClick={() => setActiveIndex(i)}
             style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
           >
             <img src={vid.bg} alt={vid.title} className="tiktok-thumb-img" />

@@ -1087,7 +1087,8 @@ section {
 }
 
 #tiktok-teaser .tiktok-item:hover,
-#tiktok-teaser .tiktok-item:active {
+#tiktok-teaser .tiktok-item:active,
+#tiktok-teaser .tiktok-item.is-active {
   transform: translateY(-8px) !important;
   background: rgba(10, 10, 10, 0.6) !important;
   border-color: rgba(255, 255, 255, 0.7) !important;
@@ -1104,7 +1105,8 @@ section {
 }
 
 .tiktok-item:hover .tiktok-thumb-img,
-.tiktok-item:active .tiktok-thumb-img {
+.tiktok-item:active .tiktok-thumb-img,
+.tiktok-item.is-active .tiktok-thumb-img {
   transform: scale(1.06);
   filter: brightness(0.95);
 }
@@ -1156,7 +1158,8 @@ section {
 }
 
 #tiktok-teaser .tiktok-item:hover .play-overlay,
-#tiktok-teaser .tiktok-item:active .play-overlay {
+#tiktok-teaser .tiktok-item:active .play-overlay,
+#tiktok-teaser .tiktok-item.is-active .play-overlay {
   transform: scale(1.15) !important;
   background: var(--butter) !important;
   border-color: rgba(255, 255, 255, 0.8) !important;
@@ -1164,7 +1167,8 @@ section {
 }
 
 #tiktok-teaser .tiktok-item:hover .play-overlay svg,
-#tiktok-teaser .tiktok-item:active .play-overlay svg {
+#tiktok-teaser .tiktok-item:active .play-overlay svg,
+#tiktok-teaser .tiktok-item.is-active .play-overlay svg {
   fill: #050505 !important;
 }
 
@@ -1187,7 +1191,8 @@ section {
 }
 
 #tiktok-teaser .tiktok-item:hover .tiktok-card-title,
-#tiktok-teaser .tiktok-item:active .tiktok-card-title {
+#tiktok-teaser .tiktok-item:active .tiktok-card-title,
+#tiktok-teaser .tiktok-item.is-active .tiktok-card-title {
   color: var(--butter) !important;
   text-shadow: 0 0 10px rgba(245, 230, 168, 0.4) !important;
 }
@@ -1268,7 +1273,8 @@ section {
 }
 
 .t-card:hover,
-.t-card:active {
+.t-card:active,
+.t-card.is-active {
   transform: translateY(-5px);
   border-color: rgba(245, 217, 122, .3);
   background: rgba(10, 10, 10, 0.6);
@@ -1711,6 +1717,19 @@ footer p {
     flex: 0 0 220px !important;
     width: 220px !important;
     height: 330px !important;
+    opacity: 0.72;
+    transform: scale(0.96);
+    transition: transform 0.35s var(--r), border-color 0.35s, box-shadow 0.35s, background 0.35s, opacity 0.35s !important;
+  }
+
+  #tiktok-teaser .tiktok-item.is-active,
+  #tiktok-teaser .tiktok-item:hover,
+  #tiktok-teaser .tiktok-item:active {
+    opacity: 1 !important;
+    transform: translateY(-4px) scale(1.02) !important;
+    background: rgba(10, 10, 10, 0.65) !important;
+    border-color: rgba(255, 255, 255, 0.7) !important;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 18px rgba(245, 217, 122, 0.5), inset 0 0 10px rgba(245, 217, 122, 0.2), 0 16px 48px rgba(0, 0, 0, 0.8) !important;
   }
 
   /* ── Testimonials: Horizontal Swipe Row on Mobile ── */
@@ -1743,6 +1762,19 @@ footer p {
     flex: 0 0 82vw !important;
     width: 82vw !important;
     max-width: 290px !important;
+    opacity: 0.75;
+    transform: scale(0.97);
+    transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease !important;
+  }
+
+  .t-card.is-active,
+  .t-card:hover,
+  .t-card:active {
+    opacity: 1 !important;
+    transform: translateY(-4px) scale(1.02) !important;
+    border-color: rgba(245, 217, 122, 0.5) !important;
+    background: rgba(14, 14, 14, 0.72) !important;
+    box-shadow: 0 0 18px rgba(245, 217, 122, 0.4), 0 16px 48px rgba(0, 0, 0, 0.75) !important;
   }
 }
 

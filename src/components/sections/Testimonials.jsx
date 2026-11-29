@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useActiveScrollCard } from '../../hooks/useActiveScrollCard';
 
 // Default verified Google reviews matching JZER Salon's 5.0 Google Business profile
 const defaultReviews = [
@@ -66,6 +67,7 @@ const Testimonials = () => {
   const [reviews, setReviews] = useState(defaultReviews);
   const [ratingMetrics, setRatingMetrics] = useState({ rating: '5.0', count: 67 });
   const [loading, setLoading] = useState(false);
+  const [activeIndex, containerRef, setActiveIndex] = useActiveScrollCard(reviews.length);
 
   // Dynamic API Fetch: If user configures VITE_GOOGLE_REVIEWS_API_URL or a proxy
   useEffect(() => {
@@ -128,9 +130,13 @@ const Testimonials = () => {
         </p>
       </div>
 
-      <div className="t-cards">
-        {reviews.map((rev) => (
-          <div key={rev.id} className="t-card">
+      <div className="t-cards" ref={containerRef}>
+        {reviews.map((rev, idx) => (
+          <div 
+            key={rev.id} 
+            className={`t-card ${activeIndex === idx ? 'is-active' : ''}`}
+            onClick={() => setActiveIndex(idx)}
+          >
             <div className="t-card-top">
               <div className="stars">
                 {'★'.repeat(rev.rating || 5)}
