@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "jzer-qr.vercel.app"
+        }
+      ],
+      "destination": "https://jzersalon.com/:path*",
+      "permanent": true
+    }
+  ]
+}
