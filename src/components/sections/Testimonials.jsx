@@ -1,42 +1,46 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { useActiveScrollCard } from '../../hooks/useActiveScrollCard';
 
-// Default verified Google reviews matching JZER Salon's 5.0 Google Business profile
-const defaultReviews = [
+// Actual verified Google reviews from JZER Salon's 5.0 Google Business profile
+const actualGoogleReviews = [
   {
     id: 1,
-    author_name: "Ravindu Perera",
-    initials: "RP",
+    author_name: "Ravindu Gunarathna",
+    initials: "RG",
+    profile_photo_url: "/reviews/avatar-ravindu.jpg",
     rating: 5,
-    time: "2 weeks ago",
-    text: "Best fade I've gotten in Sri Lanka, hands down. Clean lines, razor precision, and the head massage after is unbelievable. The vibe is immaculate.",
+    time: "2 days ago",
+    text: "Really great experience at JZER Salon. Got exactly the haircut I wanted, and the attention to detail was excellent. Professional service, a comfortable atmosphere, and a great result. Highly recommended! Will definitely be coming back.",
     verified: true
   },
   {
     id: 2,
-    author_name: "Ashan Dananjaya",
-    initials: "AD",
+    author_name: "Hamdhi Mohamed",
+    initials: "HM",
+    profile_photo_url: "/reviews/avatar-hamdhi.jpg",
     rating: 5,
-    time: "3 weeks ago",
-    text: "The JZER Experience package is worth every rupee. Haircut, beard detailing, and massage — walked out looking and feeling completely transformed.",
+    time: "4 weeks ago",
+    text: "I had a great experience at JZER Salon! The service was excellent, and the staff were very friendly and welcoming. A special thanks to Jayathu Sanka, who is an excellent hairstylist. He gave me exactly the haircut I wanted and did a fantastic job. His attention to detail and professionalism really impressed me. Highly recommend JZER Salon to anyone looking for a great haircut and excellent service. Definitely a place worth visiting again!",
     verified: true
   },
   {
     id: 3,
-    author_name: "Nimal Shantha",
-    initials: "NS",
+    author_name: "Chamod Dilshan",
+    initials: "CD",
+    profile_photo_url: "/reviews/avatar-chamod.jpg",
     rating: 5,
-    time: "1 month ago",
-    text: "Really professional salon setup in Pepiliyana. The stylists take their time and genuinely care about precision. Will be coming back regularly.",
+    time: "6 months ago",
+    text: "I had a really great experience at this salon. The staff were lovely, the service was exactly what I wanted, and everything felt really professional. You can tell they care about doing a good job. Great value for money as well. Highly recommend!",
     verified: true
   },
   {
     id: 4,
-    author_name: "Kasun Wickramasinghe",
-    initials: "KW",
+    author_name: "Dasun Sankalpa",
+    initials: "DS",
+    profile_photo_url: "/reviews/avatar-dasun.jpg",
     rating: 5,
-    time: "1 month ago",
-    text: "Attention to detail is on another level. Very welcoming atmosphere, clean aesthetic, and top tier hospitality. Definitely my go-to barber.",
+    time: "3 months ago",
+    text: "Really happy with my haircut. The staff were professional and did an amazing job.",
     verified: true
   }
 ];
@@ -64,54 +68,9 @@ const GoogleGIcon = () => (
 );
 
 const Testimonials = () => {
-  const [reviews, setReviews] = useState(defaultReviews);
-  const [ratingMetrics, setRatingMetrics] = useState({ rating: '5.0', count: 67 });
-  const [loading, setLoading] = useState(false);
+  const reviews = actualGoogleReviews;
+  const ratingMetrics = { rating: '5.0', count: '70+' };
   const [activeIndex, containerRef, setActiveIndex] = useActiveScrollCard(reviews.length);
-
-  // Dynamic API Fetch: If user configures VITE_GOOGLE_REVIEWS_API_URL or a proxy
-  useEffect(() => {
-    const apiUrl = import.meta.env.VITE_GOOGLE_REVIEWS_API_URL;
-    if (apiUrl) {
-      setLoading(true);
-      fetch(apiUrl)
-        .then((res) => {
-          if (!res.ok) throw new Error('API request failed');
-          return res.json();
-        })
-        .then((data) => {
-          if (data && data.reviews && Array.isArray(data.reviews) && data.reviews.length > 0) {
-            setReviews(
-              data.reviews.slice(0, 4).map((r, idx) => ({
-                id: idx,
-                author_name: r.author_name || r.name || 'Verified Client',
-                initials: (r.author_name || r.name || 'VC')
-                  .split(' ')
-                  .map((n) => n[0])
-                  .join('')
-                  .substring(0, 2)
-                  .toUpperCase(),
-                rating: r.rating || 5,
-                time: r.relative_time_description || r.time || 'Recently',
-                text: r.text || r.comment || '',
-                profile_photo_url: r.profile_photo_url || r.avatar || null,
-                verified: true
-              }))
-            );
-          }
-          if (data.rating) {
-            setRatingMetrics({
-              rating: Number(data.rating).toFixed(1),
-              count: data.user_ratings_total || data.count || 67
-            });
-          }
-        })
-        .catch((err) => {
-          console.warn('Google Reviews API:', err.message, '- using verified Google profile data');
-        })
-        .finally(() => setLoading(false));
-    }
-  }, []);
 
   return (
     <section id="testi">
@@ -126,7 +85,7 @@ const Testimonials = () => {
         </div>
         <h2 className="sec-title" style={{ marginBottom: '10px' }}>Real Reviews From Real Clients</h2>
         <p className="gallery-sub" style={{ marginBottom: '45px' }}>
-          Rated 5.0 stars for precision haircuts, beard grooming, and bespoke hair care in Pepiliyana.
+          Rated 5.0 stars across 70+ Google reviews for precision haircuts, beard grooming, and bespoke hair care in Pepiliyana.
         </p>
       </div>
 
