@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useActiveScrollCard } from '../../hooks/useActiveScrollCard';
 
 // Actual verified Google reviews from JZER Salon's 5.0 Google Business profile
@@ -71,6 +71,11 @@ const Testimonials = () => {
   const reviews = actualGoogleReviews;
   const ratingMetrics = { rating: '5.0', count: '70+' };
   const [activeIndex, containerRef, setActiveIndex] = useActiveScrollCard(reviews.length);
+  const [expandedMap, setExpandedMap] = useState({});
+
+  const toggleExpand = (id) => {
+    setExpandedMap((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   return (
     <section id="testi">
@@ -90,35 +95,60 @@ const Testimonials = () => {
       </div>
 
       <div className="t-cards" ref={containerRef}>
-        {reviews.map((rev, idx) => (
-          <div 
-            key={rev.id} 
-            className={`t-card ${activeIndex === idx ? 'is-active' : ''}`}
-            onClick={() => setActiveIndex(idx)}
-          >
-            <div className="t-card-top">
-              <div className="stars">
-                {'★'.repeat(rev.rating || 5)}
+        {reviews.map((rev, idx) => {
+          const isExpanded = !!expandedMap[rev.id];
+          const isLong = rev.text.length > 140;
+
+          return (
+            <div 
+              key={rev.id} 
+              className={`t-card ${activeIndex === idx ? 'is-active' : ''} ${isExpanded ? 'is-expanded' : ''}`}
+              onClick={() => {
+                setActiveIndex(idx);
+                if (isLong) toggleExpand(rev.id);
+              }}
+              style={{ cursor: isLong ? 'pointer' : 'default' }}
+            >
+              <div className="t-card-top">
+                <div className="stars">
+                  {'★'.repeat(rev.rating || 5)}
+                </div>
               </div>
-            </div>
 
-            <p className="quote">"{rev.text}"</p>
+              <div className="quote-wrap">
+                <p className={`quote ${!isExpanded && isLong ? 'quote-clamped' : ''}`}>
+                  "{rev.text}"
+                </p>
+                {isLong && (
+                  <button 
+                    type="button" 
+                    className="read-more-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleExpand(rev.id);
+                    }}
+                  >
+                    {isExpanded ? 'Read less ↑' : 'Read more ↓'}
+                  </button>
+                )}
+              </div>
 
-            <div className="auth">
-              {rev.profile_photo_url ? (
-                <img src={rev.profile_photo_url} alt={rev.author_name} className="ava-img" />
-              ) : (
-                <div className="ava ava-initials">{rev.initials || 'VC'}</div>
-              )}
-              <div>
-                <div className="auth-name">{rev.author_name}</div>
-                <div className="auth-role">
-                  <span>{rev.time}</span> &bull; <span>Verified</span>
+              <div className="auth">
+                {rev.profile_photo_url ? (
+                  <img src={rev.profile_photo_url} alt={rev.author_name} className="ava-img" />
+                ) : (
+                  <div className="ava ava-initials">{rev.initials || 'VC'}</div>
+                )}
+                <div>
+                  <div className="auth-name">{rev.author_name}</div>
+                  <div className="auth-role">
+                    <span>{rev.time}</span> &bull; <span>Verified</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       <div className="cta-row" style={{ marginTop: '45px', opacity: 1, animation: 'none' }}>
