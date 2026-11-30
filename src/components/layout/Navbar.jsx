@@ -18,7 +18,7 @@ const Navbar = () => {
         aria-label="JZER Home - Back to top"
         style={{ display: 'inline-flex', alignItems: 'center', cursor: 'pointer', textDecoration: 'none' }}
       >
-        <img src="/jzer-logo.svg" alt="JZER" style={{ height: '36px', display: 'block' }} />
+        <img src="/jzer-logo.svg" alt="JZER" style={{ height: '32px', display: 'block' }} />
       </a>
       
       <div className={`nav-links ${isOpen ? 'mobile-open' : ''}`}>
