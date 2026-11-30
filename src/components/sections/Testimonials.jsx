@@ -146,7 +146,7 @@ const Testimonials = () => {
                 <div>
                   <div className="auth-name">{rev.author_name}</div>
                   <div className="auth-role">
-                    <span>{rev.time}</span> {rev.isNew && <span style={{ color: 'var(--butter)', fontWeight: 600 }}>&bull; New</span>} &bull; <span>Verified</span>
+                    <span>{rev.time}</span> &bull; <span>Verified</span>
                   </div>
                 </div>
               </div>
