@@ -1326,6 +1326,18 @@ section {
   margin-bottom: 0;
 }
 
+.review-new-badge {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #050505;
+  background: var(--butter);
+  padding: 2px 7px;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(245, 217, 122, 0.4);
+}
+
 .google-badge-tag {
   display: flex;
   align-items: center;

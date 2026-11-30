@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useActiveScrollCard } from '../../hooks/useActiveScrollCard';
 
-// Actual verified Google reviews from JZER Salon's 5.0 Google Business profile
+// Actual verified Google reviews from JZER Salon's 5.0 Google Business profile (ordered latest first)
 const actualGoogleReviews = [
   {
     id: 1,
@@ -10,6 +10,7 @@ const actualGoogleReviews = [
     profile_photo_url: "/reviews/avatar-ravindu.jpg",
     rating: 5,
     time: "2 days ago",
+    isNew: true,
     text: "Really great experience at JZER Salon. Got exactly the haircut I wanted, and the attention to detail was excellent. Professional service, a comfortable atmosphere, and a great result. Highly recommended! Will definitely be coming back.",
     verified: true
   },
@@ -25,22 +26,22 @@ const actualGoogleReviews = [
   },
   {
     id: 3,
-    author_name: "Chamod Dilshan",
-    initials: "CD",
-    profile_photo_url: "/reviews/avatar-chamod.jpg",
-    rating: 5,
-    time: "6 months ago",
-    text: "I had a really great experience at this salon. The staff were lovely, the service was exactly what I wanted, and everything felt really professional. You can tell they care about doing a good job. Great value for money as well. Highly recommend!",
-    verified: true
-  },
-  {
-    id: 4,
     author_name: "Dasun Sankalpa",
     initials: "DS",
     profile_photo_url: "/reviews/avatar-dasun.jpg",
     rating: 5,
     time: "3 months ago",
     text: "Really happy with my haircut. The staff were professional and did an amazing job.",
+    verified: true
+  },
+  {
+    id: 4,
+    author_name: "Chamod Dilshan",
+    initials: "CD",
+    profile_photo_url: "/reviews/avatar-chamod.jpg",
+    rating: 5,
+    time: "6 months ago",
+    text: "I had a really great experience at this salon. The staff were lovely, the service was exactly what I wanted, and everything felt really professional. You can tell they care about doing a good job. Great value for money as well. Highly recommend!",
     verified: true
   }
 ];
@@ -113,6 +114,9 @@ const Testimonials = () => {
                 <div className="stars">
                   {'★'.repeat(rev.rating || 5)}
                 </div>
+                {rev.isNew && (
+                  <span className="review-new-badge">NEW</span>
+                )}
               </div>
 
               <div className="quote-wrap">
@@ -142,7 +146,7 @@ const Testimonials = () => {
                 <div>
                   <div className="auth-name">{rev.author_name}</div>
                   <div className="auth-role">
-                    <span>{rev.time}</span> &bull; <span>Verified</span>
+                    <span>{rev.time}</span> {rev.isNew && <span style={{ color: 'var(--butter)', fontWeight: 600 }}>&bull; New</span>} &bull; <span>Verified</span>
                   </div>
                 </div>
               </div>
