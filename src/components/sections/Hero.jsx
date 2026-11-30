@@ -5,7 +5,7 @@ const Hero = () => {
     <section id="hero">
       <div className="hero-banner-wrap">
         <picture>
-          <source media="(max-width: 768px)" srcSet="/hero-banner-mobile.jpg" />
+          <source media="(max-width: 1024px) and (orientation: portrait), (max-width: 768px)" srcSet="/hero-banner-mobile.jpg" />
           <img src="/hero-banner.jpg" alt="JZER Salon Hero" className="hero-banner-img" />
         </picture>
         <div className="hero-vignette-overlay"></div>

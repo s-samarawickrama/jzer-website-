@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# launch video
+launch-video/node_modules
+launch-video/out
+launch-video/assets/cap*

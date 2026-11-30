@@ -2,10 +2,23 @@ import { useEffect } from 'react';
 
 export function useMouseEffects() {
   useEffect(() => {
+    // Disable custom cursor and sparks on touchscreens, iPads, tablets, and small viewports
+    const isTouch = 
+      'ontouchstart' in window || 
+      navigator.maxTouchPoints > 0 || 
+      window.matchMedia('(pointer: coarse)').matches || 
+      window.matchMedia('(hover: none)').matches || 
+      window.innerWidth <= 1024;
+
+    if (isTouch) {
+      const cursor = document.getElementById('cursor');
+      if (cursor) cursor.style.display = 'none';
+      return;
+    }
+
     let mouseX = 0, mouseY = 0;
     
     const handleMouseMove = (e) => {
-      if (window.innerWidth <= 768) return;
       mouseX = e.clientX;
       mouseY = e.clientY;
       const cursor = document.getElementById('cursor');
