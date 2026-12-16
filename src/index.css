@@ -208,7 +208,17 @@ a, button {
 #bg canvas,
 .vig,
 .amb,
-#particles {
+#particles,
+.snowfall-canvas {
+  pointer-events: none !important;
+}
+
+.snowfall-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
   pointer-events: none !important;
 }
 

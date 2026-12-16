@@ -6,7 +6,7 @@ import { useMouseEffects } from './hooks/useMouseEffects';
 
 // Common Components
 import Cursor from './components/common/Cursor';
-import Particles from './components/common/Particles';
+import Snowfall from './components/common/Snowfall';
 import Background from './components/common/Background';
 
 // Layout Components
@@ -29,7 +29,6 @@ function App() {
   return (
     <>
       <Cursor />
-      <Particles />
       
       {/* Background Layers */}
       <Background />
@@ -38,6 +37,7 @@ function App() {
 
       {/* Main Page Content */}
       <div id="page">
+        <Snowfall />
         <Navbar />
         <Hero />
         <FounderStory />
