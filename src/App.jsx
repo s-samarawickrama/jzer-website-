@@ -37,8 +37,6 @@ function App() {
 
       {/* Main Page Content */}
       <div id="page">
-        <Snowfall />
-        <Navbar />
         <Hero />
         <FounderStory />
         <Services />
@@ -48,6 +46,10 @@ function App() {
         <Contact />
         <Footer />
       </div>
+
+      {/* Atmospheric Snowfall & Top Navigation (Root level for crisp iOS/Safari compositing) */}
+      <Snowfall />
+      <Navbar />
     </>
   );
 }
