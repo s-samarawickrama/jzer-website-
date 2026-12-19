@@ -93,14 +93,16 @@ export function useMouseEffects() {
     if (hoverQuery.addEventListener) hoverQuery.addEventListener('change', handleResize);
     if (finePointerQuery.addEventListener) finePointerQuery.addEventListener('change', handleResize);
 
-    const hoverEls = document.querySelectorAll('button,a,.card,.t-card,.stat,.pill,.offer-card');
-    const handleMouseEnter = () => document.body.classList.add('ch');
-    const handleMouseLeave = () => document.body.classList.remove('ch');
+    const hoverSelector = 'button,a,.card,.t-card,.stat,.pill,.offer-card,.offer-compartment,.gift-popup-offer,.gift-launcher-btn';
+    const handleMouseOver = (e) => {
+      if (e.target.closest?.(hoverSelector)) {
+        document.body.classList.add('ch');
+      } else {
+        document.body.classList.remove('ch');
+      }
+    };
 
-    hoverEls.forEach((el) => {
-      el.addEventListener('mouseenter', handleMouseEnter);
-      el.addEventListener('mouseleave', handleMouseLeave);
-    });
+    document.addEventListener('mouseover', handleMouseOver);
 
     const saberTimeout = setTimeout(() => {
       const saber = document.getElementById('saber');
@@ -123,10 +125,7 @@ export function useMouseEffects() {
       window.removeEventListener('resize', handleResize);
       if (hoverQuery.removeEventListener) hoverQuery.removeEventListener('change', handleResize);
       if (finePointerQuery.removeEventListener) finePointerQuery.removeEventListener('change', handleResize);
-      hoverEls.forEach((el) => {
-        el.removeEventListener('mouseenter', handleMouseEnter);
-        el.removeEventListener('mouseleave', handleMouseLeave);
-      });
+      document.removeEventListener('mouseover', handleMouseOver);
       clearTimeout(saberTimeout);
     };
   }, []);

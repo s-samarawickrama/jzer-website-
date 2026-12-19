@@ -8,6 +8,7 @@ import { useMouseEffects } from './hooks/useMouseEffects';
 import Cursor from './components/common/Cursor';
 import Snowfall from './components/common/Snowfall';
 import Background from './components/common/Background';
+import ChristmasGiftPopup from './components/common/ChristmasGiftPopup';
 
 // Layout Components
 import Navbar from './components/layout/Navbar';
@@ -49,8 +50,9 @@ function App() {
         <Footer />
       </div>
 
-      {/* Atmospheric Snowfall & Top Navigation (Root level for crisp iOS/Safari compositing) */}
+      {/* Atmospheric Snowfall, Offers Popup & Top Navigation (Root level for crisp iOS/Safari compositing) */}
       <Snowfall />
+      <ChristmasGiftPopup />
       <Navbar />
     </>
   );
