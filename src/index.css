@@ -681,14 +681,14 @@ section {
 }
 
 .snow-cap-offers {
-  top: -10.5px;
-  right: -8.5px;
-  width: 205px;
+  top: -26px;
+  right: -10.5px;
+  width: 290px;
 }
 
 .snow-cap-offers-wisp {
   top: -5px;
-  right: 27%;
+  right: 28%;
   width: 280px;
   opacity: 0.85;
 }
@@ -2847,15 +2847,15 @@ footer p {
   }
 
   .snow-cap-offers {
-    top: -8px;
-    right: -6.5px;
-    width: 160px;
+    top: -20.5px;
+    right: -8.5px;
+    width: 230px;
   }
 
   .snow-cap-offers-wisp {
     top: -4px;
-    right: 26%;
-    width: 210px;
+    right: 36%;
+    width: 175px;
   }
 
   .snow-cap-founder {
@@ -3148,9 +3148,9 @@ footer p {
   }
 
   .snow-cap-offers {
-    top: -6px;
-    right: -4.5px;
-    width: 122px;
+    top: -16px;
+    right: -6.5px;
+    width: 180px;
   }
 
   .snow-cap-offers-wisp {
