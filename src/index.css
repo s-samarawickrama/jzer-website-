@@ -1315,18 +1315,19 @@ section {
 .gift-popup-book-link {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  justify-content: center;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: rgba(245, 245, 245, 0.92);
   text-decoration: none;
-  padding: 4px 10px;
+  padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  white-space: nowrap;
   transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 

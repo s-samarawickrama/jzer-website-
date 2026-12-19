@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { X, ArrowUpRight } from 'lucide-react';
+import { X } from 'lucide-react';
 import { seasonalOffers, WHATSAPP_BASE } from '../../data/seasonalOffers';
 
 const POPUP_STORAGE_KEY = 'jzer_christmas_popup_seen';
@@ -150,7 +150,7 @@ const ChristmasGiftPopup = () => {
                       rel="noopener noreferrer"
                       className="gift-popup-book-link"
                     >
-                      Book <ArrowUpRight size={13} strokeWidth={2.2} />
+                      Book Now
                     </a>
                   </div>
                 </div>
