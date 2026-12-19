@@ -28,6 +28,7 @@ const Navbar = () => {
         </a>
         
         <div className={`nav-links ${isOpen ? 'mobile-open' : ''}`}>
+          <a href="#offers" className="nav-link-offers" onClick={() => setIsOpen(false)}>Offers</a>
           <a href="#founder" onClick={() => setIsOpen(false)}>Story</a>
           <a href="#services" onClick={() => setIsOpen(false)}>Services</a>
           <a href="#gallery" onClick={() => setIsOpen(false)}>Gallery</a>

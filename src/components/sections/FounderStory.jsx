@@ -4,6 +4,18 @@ const FounderStory = () => {
   return (
     <section id="founder">
       <div className="founder-g">
+        <img
+          src="/snow-cap-left.png"
+          alt=""
+          className="snow-cap snow-cap-founder"
+          aria-hidden="true"
+        />
+        <img
+          src="/snow-cap-wisp.png"
+          alt=""
+          className="snow-cap snow-cap-founder-wisp"
+          aria-hidden="true"
+        />
         <div className="founder-img-wrapper">
           <img 
             src="/founder-vision.png" 

@@ -27,7 +27,6 @@ body {
   font-family: 'Montserrat', sans-serif;
   font-weight: 300;
   color: #fff;
-  cursor: none;
   scrollbar-width: thin;
   scrollbar-color: rgba(245, 217, 122, 0.3) #050505;
 }
@@ -66,6 +65,7 @@ body {
 
 /* ── cursor ── */
 #cursor {
+  display: none;
   position: fixed;
   top: 0;
   left: 0;
@@ -98,8 +98,17 @@ body {
     transform: translateY(-14px) scale(.3);
   }
 }
-a, button {
-  cursor: none;
+
+/* Only show custom scissors cursor & hide native cursor while actively using a mouse on desktop */
+@media (hover: hover) and (pointer: fine) and (min-width: 1025px) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+
+  body.custom-cursor-active #cursor {
+    display: block;
+  }
 }
 
 /* ── Disable custom cursor completely on all touchscreens, tablets, iPadOS, and pointer:coarse ── */
@@ -125,7 +134,9 @@ a, button {
   .tiktok-item,
   .form-input,
   .t-card,
-  .gallery-slide-card {
+  .gallery-slide-card,
+  .offers-gift-box,
+  .offer-compartment {
     cursor: auto !important;
   }
 }
@@ -158,7 +169,12 @@ a, button {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(20, 15, 5, 1) 0%, #050505 100%);
+  background-color: #050505;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 30%, rgba(20, 15, 5, 0.45) 0%, rgba(5, 5, 5, 0.85) 100%),
+    url("data:image/jpeg;base64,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");
+  background-size: cover;
+  background-position: center center;
 }
 
 .vig {
@@ -218,8 +234,7 @@ a, button {
 
 .snowfall-canvas {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   z-index: 50;
@@ -250,6 +265,9 @@ input,
 textarea,
 .hero-content-bottom,
 .hero-header-brand,
+.offers-gift-box,
+.offers-chamber,
+.offer-compartment,
 footer {
   pointer-events: auto;
 }
@@ -279,7 +297,7 @@ nav {
 
 .nav-links {
   display: flex;
-  gap: 36px;
+  gap: clamp(22px, 2.5vw, 36px);
 }
 
 .nav-links a {
@@ -305,6 +323,19 @@ nav {
   transform: scaleX(0);
   transform-origin: left;
   transition: transform .35s var(--r), background .35s, box-shadow .35s;
+}
+
+.nav-links a.nav-link-offers {
+  color: var(--butter);
+  font-weight: 500;
+  text-shadow: 0 0 10px rgba(245, 217, 122, 0.28);
+}
+
+.nav-links a.nav-link-offers:hover,
+.nav-links a.nav-link-offers:active,
+.nav-links a.nav-link-offers:focus {
+  color: #fff2b8;
+  text-shadow: 0 0 12px rgba(245, 217, 122, 0.55);
 }
 
 .nav-links a:hover,
@@ -333,7 +364,6 @@ nav {
   font-weight: 500;
   letter-spacing: .12em;
   text-transform: uppercase;
-  cursor: none;
   transition: box-shadow .3s;
   position: relative;
   overflow: hidden;
@@ -398,6 +428,7 @@ section {
   display: flex;
   flex-direction: column;
   align-items: center;
+  scroll-margin-top: 56px;
 }
 
 .sec-label {
@@ -542,7 +573,6 @@ section {
   font-weight: 600;
   letter-spacing: .12em;
   text-transform: uppercase;
-  cursor: none;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -569,7 +599,6 @@ section {
   font-weight: 500;
   letter-spacing: .12em;
   text-transform: uppercase;
-  cursor: none;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -587,6 +616,347 @@ section {
   transform: translateY(-2px);
 }
 
+/* ── Christmas Specials / Single Wrapped Gift Box Tile ── */
+#offers {
+  padding: 52px 32px 54px;
+  scroll-margin-top: 24px;
+}
+
+.offers-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.offers-main-title {
+  margin-bottom: 8px;
+}
+
+.offers-gold-bar {
+  margin-top: 2px;
+  margin-bottom: 12px;
+}
+
+.offers-tagline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(240, 240, 240, 0.8);
+  margin-bottom: 0;
+}
+
+.offers-gift-box {
+  --ribbon-h: 27px;
+  --ribbon-v: 29px;
+  --cross-x: 84px;
+  --cross-y: 66px;
+  --bow-w: 154px;
+
+  position: relative;
+  width: 100%;
+  max-width: 1220px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(16, 15, 14, 0.74) 0%, rgba(6, 6, 6, 0.88) 100%);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border: none;
+  box-shadow: 0 24px 68px rgba(0, 0, 0, 0.78), 0 0 36px rgba(117, 20, 37, 0.14);
+  z-index: 10;
+}
+
+/* ── Settled Corner & Ledge Frost ── */
+.snow-cap {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  z-index: 6;
+  opacity: 0.96;
+  filter: drop-shadow(0 0 8px rgba(215, 235, 255, 0.24)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+}
+
+.snow-cap-offers {
+  top: -10.5px;
+  right: -8.5px;
+  width: 205px;
+}
+
+.snow-cap-offers-wisp {
+  top: -5px;
+  right: 27%;
+  width: 280px;
+  opacity: 0.85;
+}
+
+.snow-cap-founder {
+  top: -8.5px;
+  left: -7px;
+  width: 185px;
+}
+
+.snow-cap-founder-wisp {
+  top: -4.5px;
+  right: 48px;
+  width: 230px;
+  opacity: 0.84;
+}
+
+.snow-cap-services-left {
+  top: -10px;
+  left: -8px;
+  width: 210px;
+}
+
+.snow-cap-services-slim {
+  top: -7.5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  opacity: 0.86;
+}
+
+.snow-cap-services-right {
+  top: -13.5px;
+  right: -7.5px;
+  width: 255px;
+}
+
+.offers-ribbon-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.offers-ribbon-h {
+  position: absolute;
+  top: calc(var(--cross-y) - var(--ribbon-h) / 2);
+  left: 0;
+  right: 0;
+  height: var(--ribbon-h);
+  background-image: url('/christmas-ribbon-h.png');
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-size: auto 100%;
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.75));
+}
+
+.offers-ribbon-v {
+  position: absolute;
+  left: calc(var(--cross-x) - var(--ribbon-v) / 2);
+  top: 0;
+  bottom: 0;
+  width: var(--ribbon-v);
+  background-image: url('/christmas-ribbon-v.png');
+  background-repeat: repeat-y;
+  background-position: center top;
+  background-size: 100% auto;
+  filter: drop-shadow(4px 0 12px rgba(0, 0, 0, 0.75));
+}
+
+.offers-gift-bow {
+  position: absolute;
+  left: var(--cross-x);
+  top: var(--cross-y);
+  width: var(--bow-w);
+  height: auto;
+  transform: translate(-50%, -45.39%);
+  z-index: 4;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.85));
+}
+
+.offers-compartments-wrap {
+  position: relative;
+  z-index: 3;
+  padding: 98px 36px 30px 170px;
+}
+
+.offers-chamber {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  background: rgba(5, 5, 5, 0.24);
+  overflow: hidden;
+}
+
+.offer-compartment {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 22px;
+  min-height: 256px;
+  transition: background 0.35s var(--r);
+}
+
+.offer-compartment + .offer-compartment {
+  border-left: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.offer-compartment:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.offer-compartment-featured {
+  background: radial-gradient(ellipse at 50% 0%, rgba(245, 217, 122, 0.09) 0%, rgba(245, 217, 122, 0.015) 68%, transparent 100%);
+}
+
+.offer-compartment-featured:hover {
+  background: radial-gradient(ellipse at 50% 0%, rgba(245, 217, 122, 0.13) 0%, rgba(245, 217, 122, 0.03) 72%, transparent 100%);
+}
+
+.offer-slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.offer-slot-eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(240, 240, 240, 0.78);
+}
+
+.offer-slot-saving {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--butter);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.offer-slot-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.offer-slot-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.offer-slot-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--butter);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.offer-slot-audience {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(220, 220, 220, 0.56);
+  margin-top: 2px;
+}
+
+.offer-slot-includes {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgba(240, 240, 240, 0.92);
+  margin-top: 6px;
+}
+
+.offer-slot-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.offer-slot-pricing {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.offer-old-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.24rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.42);
+  text-decoration: line-through;
+  text-decoration-color: rgba(245, 217, 122, 0.65);
+  text-decoration-thickness: 1.5px;
+}
+
+.offer-new-price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.offer-new-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--butter);
+  text-shadow: 0 0 14px rgba(245, 217, 122, 0.35);
+}
+
+.offer-currency {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(245, 217, 122, 0.78);
+}
+
+.offer-compartment .offer-slot-btn {
+  width: 100%;
+  max-width: 100% !important;
+  min-height: 44px;
+  padding: 11px 18px !important;
+  font-size: 0.72rem !important;
+}
+
+.offers-footnote {
+  margin-top: 18px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+  text-align: center;
+  line-height: 1.6;
+}
+
 /* ── Founder Story ── */
 #founder {
   padding: 64px 32px;
@@ -595,6 +965,7 @@ section {
 }
 
 .founder-g {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1.25fr;
   gap: 48px;
@@ -607,7 +978,6 @@ section {
   border-radius: 20px;
   padding: 36px 40px 0 40px;
   box-shadow: 0 8px 48px rgba(0, 0, 0, .5);
-  overflow: hidden;
 }
 
 .founder-img-wrapper {
@@ -817,7 +1187,6 @@ section {
   min-width: 0;
   background: transparent;
   border: none;
-  cursor: none;
   transition: opacity 0.25s ease;
 }
 
@@ -1167,7 +1536,6 @@ section {
   box-shadow: 0 8px 48px rgba(0, 0, 0, 0.5);
   background: rgba(10, 10, 10, 0.42);
   backdrop-filter: blur(20px);
-  cursor: none;
   transition: transform .35s var(--r), border-color .35s, box-shadow .35s, background .35s;
   flex-shrink: 0;
 }
@@ -1631,7 +1999,6 @@ section {
   font-family: 'Montserrat', sans-serif;
   font-size: 0.86rem;
   transition: border-color 0.3s, box-shadow 0.3s;
-  cursor: none;
 }
 
 .form-input:focus {
@@ -1951,6 +2318,88 @@ footer p {
     padding: 56px 24px;
   }
 
+  /* Christmas Specials Single Gift Box Tablet Layout */
+  .offers-gift-box {
+    --ribbon-h: 24px;
+    --ribbon-v: 25px;
+    --cross-x: 72px;
+    --cross-y: 62px;
+    --bow-w: 138px;
+    max-width: 820px;
+    border-radius: 22px;
+  }
+
+  .offers-ribbon-layer {
+    border-radius: 22px;
+  }
+
+  .offers-compartments-wrap {
+    padding: 96px 30px 32px 146px;
+  }
+
+  .offer-compartment {
+    min-height: auto;
+    padding: 26px 24px 24px;
+  }
+
+  .offers-chamber {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .offer-compartment-featured {
+    grid-column: 1 / -1;
+    order: -1;
+    border-left: none !important;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+  }
+
+  .offer-compartment:first-child {
+    border-left: none;
+  }
+
+  .snow-cap-offers {
+    top: -8px;
+    right: -6.5px;
+    width: 160px;
+  }
+
+  .snow-cap-offers-wisp {
+    top: -4px;
+    right: 26%;
+    width: 210px;
+  }
+
+  .snow-cap-founder {
+    top: -6.5px;
+    left: -5.5px;
+    width: 148px;
+  }
+
+  .snow-cap-founder-wisp {
+    top: -3.5px;
+    right: 34px;
+    width: 175px;
+  }
+
+  .snow-cap-services-left {
+    top: -8px;
+    left: -6px;
+    width: 165px;
+  }
+
+  .snow-cap-services-slim {
+    top: -5.5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 195px;
+  }
+
+  .snow-cap-services-right {
+    top: -10px;
+    right: -5.5px;
+    width: 195px;
+  }
+
   /* Founder Story Section */
   .founder-g {
     grid-template-columns: 1fr;
@@ -2174,6 +2623,80 @@ footer p {
   }
 }
 
+/* ── Small Tablet & Large Phone Offers Breakpoint (<= 680px) ── */
+@media (max-width: 680px) {
+  .offers-gift-box {
+    --ribbon-h: 19px;
+    --ribbon-v: 20px;
+    --cross-x: 48px;
+    --cross-y: 48px;
+    --bow-w: 102px;
+    max-width: 520px;
+    border-radius: 20px;
+  }
+
+  .offers-ribbon-layer {
+    border-radius: 20px;
+  }
+
+  .offers-compartments-wrap {
+    padding: 106px 18px 26px 68px;
+  }
+
+  .offers-chamber {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-compartment-featured {
+    grid-column: auto;
+    order: 0;
+    border-bottom: none;
+  }
+
+  .offer-compartment + .offer-compartment {
+    border-left: none !important;
+    border-top: 1px dashed rgba(255, 255, 255, 0.16);
+  }
+
+  .snow-cap-offers {
+    top: -6px;
+    right: -4.5px;
+    width: 122px;
+  }
+
+  .snow-cap-offers-wisp {
+    display: none;
+  }
+
+  .snow-cap-founder {
+    top: -5px;
+    left: -4px;
+    width: 114px;
+  }
+
+  .snow-cap-founder-wisp {
+    top: -2.5px;
+    right: 22px;
+    width: 120px;
+  }
+
+  .snow-cap-services-left {
+    top: -6px;
+    left: -4.5px;
+    width: 124px;
+  }
+
+  .snow-cap-services-slim {
+    display: none;
+  }
+
+  .snow-cap-services-right {
+    top: -7px;
+    right: -3.5px;
+    width: 148px;
+  }
+}
+
 /* ── Mobile Phone Media Query (<= 540px) ── */
 @media (max-width: 540px) {
   nav {
@@ -2200,6 +2723,42 @@ footer p {
 
   section {
     padding: 44px 16px;
+  }
+
+  /* Christmas Specials iPhone / Mobile Layout */
+  #offers {
+    padding: 48px 12px 44px;
+  }
+
+  .offers-header {
+    margin-bottom: 28px;
+  }
+
+  .offers-tagline {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+  }
+
+  .offers-footnote {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    margin-top: 18px;
+  }
+
+  .offers-compartments-wrap {
+    padding: 104px 16px 24px 66px;
+  }
+
+  .offer-compartment {
+    padding: 20px 16px 18px;
+  }
+
+  .offer-slot-title {
+    font-size: 1.15rem;
+  }
+
+  .offer-new-price {
+    font-size: 1.85rem;
   }
 
   #hero {

@@ -15,6 +15,7 @@ import Footer from './components/layout/Footer';
 
 // Section Components
 import Hero from './components/sections/Hero';
+import Offers from './components/sections/Offers';
 import FounderStory from './components/sections/FounderStory';
 import Services from './components/sections/Services';
 import Gallery from './components/sections/Gallery';
@@ -38,6 +39,7 @@ function App() {
       {/* Main Page Content */}
       <div id="page">
         <Hero />
+        <Offers />
         <FounderStory />
         <Services />
         <Gallery />

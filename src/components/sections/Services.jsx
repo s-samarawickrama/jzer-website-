@@ -60,6 +60,24 @@ const Services = () => {
       </div>
 
       <div className="services-glass-panel">
+        <img
+          src="/snow-cap-left.png"
+          alt=""
+          className="snow-cap snow-cap-services-left"
+          aria-hidden="true"
+        />
+        <img
+          src="/snow-cap-slim.png"
+          alt=""
+          className="snow-cap snow-cap-services-slim"
+          aria-hidden="true"
+        />
+        <img
+          src="/snow-cap-services-right.png"
+          alt=""
+          className="snow-cap snow-cap-services-right"
+          aria-hidden="true"
+        />
         {/* Top Full-Width Section: Ladies' Lounge */}
         <div className="menu-group-block">
           <div className="group-header">

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 
-const MAX_FLAKES_DESKTOP = 74;
-const MAX_FLAKES_TABLET = 58;
-const MAX_FLAKES_MOBILE = 46;
+const MAX_FLAKES_DESKTOP = 76;
+const MAX_FLAKES_TABLET = 60;
+const MAX_FLAKES_MOBILE = 52;
 
 function getFlakeCount(width) {
   if (width <= 540) return MAX_FLAKES_MOBILE;
@@ -22,15 +22,15 @@ function drawRadialHalo(ctx, center, radius, innerColor, midColor, outerColor) {
 }
 
 function createSnowSprites() {
-  // 1. Crisp powder micro-snow grain (32x32 for crisp 1:1 retina scaling)
+  // 1. Crisp powder micro-snow grain (32x32)
   const microCanvas = document.createElement('canvas');
   microCanvas.width = 32;
   microCanvas.height = 32;
   const mCtx = microCanvas.getContext('2d');
   const mGrad = mCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
   mGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  mGrad.addColorStop(0.36, 'rgba(248, 252, 255, 0.92)');
-  mGrad.addColorStop(0.68, 'rgba(232, 242, 255, 0.28)');
+  mGrad.addColorStop(0.38, 'rgba(248, 252, 255, 0.94)');
+  mGrad.addColorStop(0.7, 'rgba(232, 242, 255, 0.30)');
   mGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
   mCtx.fillStyle = mGrad;
   mCtx.fillRect(0, 0, 32, 32);
@@ -41,14 +41,14 @@ function createSnowSprites() {
   softCanvas.height = 48;
   const sCtx = softCanvas.getContext('2d');
   const sGrad = sCtx.createRadialGradient(24, 24, 0, 24, 24, 24);
-  sGrad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
-  sGrad.addColorStop(0.4, 'rgba(245, 249, 255, 0.65)');
-  sGrad.addColorStop(0.75, 'rgba(228, 238, 255, 0.16)');
+  sGrad.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+  sGrad.addColorStop(0.42, 'rgba(245, 249, 255, 0.68)');
+  sGrad.addColorStop(0.75, 'rgba(228, 238, 255, 0.18)');
   sGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
   sCtx.fillStyle = sGrad;
   sCtx.fillRect(0, 0, 48, 48);
 
-  // 3. Crisp Fern-Dendrite Snowflake (64x64 sprite prevents sub-pixel vanishing on iPhone/mobile)
+  // 3. Crisp Fern-Dendrite Snowflake (64x64 with subtle contrast rim so it shows cleanly over bright portraits)
   const dendriteCanvas = document.createElement('canvas');
   dendriteCanvas.width = 64;
   dendriteCanvas.height = 64;
@@ -57,13 +57,15 @@ function createSnowSprites() {
     dCtx,
     32,
     29,
-    'rgba(255, 255, 255, 0.36)',
+    'rgba(255, 255, 255, 0.34)',
     'rgba(232, 243, 255, 0.12)',
     'rgba(255, 255, 255, 0)'
   );
   dCtx.save();
   dCtx.translate(32, 32);
-  dCtx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+  dCtx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+  dCtx.shadowBlur = 4;
+  dCtx.strokeStyle = 'rgba(255, 255, 255, 0.97)';
   dCtx.lineCap = 'round';
   dCtx.lineJoin = 'round';
 
@@ -112,7 +114,7 @@ function createSnowSprites() {
   dCtx.fill();
   dCtx.restore();
 
-  // 4. Frosted Star-Lattice Snowflake (64x64 with subtle warm pearl glow)
+  // 4. Frosted Star-Lattice Snowflake (64x64 with warm pearl sheen & subtle contrast rim)
   const latticeCanvas = document.createElement('canvas');
   latticeCanvas.width = 64;
   latticeCanvas.height = 64;
@@ -127,7 +129,9 @@ function createSnowSprites() {
   );
   lCtx.save();
   lCtx.translate(32, 32);
-  lCtx.strokeStyle = 'rgba(255, 253, 248, 0.95)';
+  lCtx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+  lCtx.shadowBlur = 4;
+  lCtx.strokeStyle = 'rgba(255, 253, 248, 0.96)';
   lCtx.lineCap = 'round';
   lCtx.lineJoin = 'round';
 
@@ -199,58 +203,63 @@ function createSnowSprites() {
   };
 }
 
-function createFlake(width, height, randomY = true) {
+function createFlake(width, height, index = 0, totalCount = 1, randomY = true) {
   const roll = Math.random();
   let kind = 'micro';
   if (roll > 0.92) {
     kind = roll > 0.96 ? 'warmBokeh' : 'iceBokeh';
-  } else if (roll > 0.64) {
-    kind = roll > 0.79 ? 'lattice' : 'dendrite';
+  } else if (roll > 0.66) {
+    kind = roll > 0.80 ? 'lattice' : 'dendrite';
   } else if (roll > 0.40) {
     kind = 'soft';
   }
 
-  const depth = 0.25 + Math.random() * 0.75;
+  const depth = 0.3 + Math.random() * 0.7;
+  const isCompactViewport = width <= 540;
   let radius;
   let speedY;
   let baseAlpha;
 
   if (kind === 'iceBokeh' || kind === 'warmBokeh') {
-    radius = 7 + depth * 6;
-    speedY = 12 + depth * 14;
-    baseAlpha = 0.14 + depth * 0.14;
+    radius = (isCompactViewport ? 6 : 7) + depth * 5.5;
+    speedY = 20 + depth * 18;
+    baseAlpha = 0.16 + depth * 0.14;
   } else if (kind === 'dendrite' || kind === 'lattice') {
-    radius = 7.5 + depth * 6.5;
-    speedY = 18 + depth * 22;
-    baseAlpha = 0.44 + depth * 0.42;
+    radius = (isCompactViewport ? 6.5 : 7.5) + depth * 5.5;
+    speedY = 30 + depth * 28;
+    baseAlpha = 0.48 + depth * 0.40;
   } else if (kind === 'soft') {
-    radius = 3.2 + depth * 2.8;
-    speedY = 18 + depth * 22;
-    baseAlpha = 0.36 + depth * 0.38;
+    radius = (isCompactViewport ? 2.8 : 3.2) + depth * 2.6;
+    speedY = 28 + depth * 26;
+    baseAlpha = 0.38 + depth * 0.36;
   } else {
-    radius = 1.9 + depth * 1.9;
-    speedY = 16 + depth * 24;
-    baseAlpha = 0.40 + depth * 0.45;
+    radius = 1.8 + depth * 1.8;
+    speedY = 24 + depth * 26;
+    baseAlpha = 0.44 + depth * 0.44;
   }
 
+  // Stratified initial horizontal & vertical spread prevents blank zones or one-edge clumping on mobile
+  const colRatio = totalCount > 1 ? (index + Math.random()) / totalCount : Math.random();
+  const rowRatio = totalCount > 1 ? ((index * 0.61803398875) % 1 + Math.random() * 0.15) % 1 : Math.random();
+
   return {
-    x: Math.random() * width,
-    y: randomY ? Math.random() * height : -radius - Math.random() * 32,
+    x: Math.min(width, Math.max(0, colRatio * width)),
+    y: randomY ? rowRatio * height : -radius - Math.random() * 32,
     vx: 0,
     radius,
     depth,
     kind,
     speedY,
-    driftX: (Math.random() - 0.42) * 8,
-    swayAmp: kind.includes('Bokeh') ? 15 + Math.random() * 14 : 9 + Math.random() * 14,
-    swayFreq1: 0.35 + Math.random() * 0.45,
-    swayFreq2: 0.72 + Math.random() * 0.6,
+    driftX: (Math.random() - 0.5) * 9,
+    swayAmp: kind.includes('Bokeh') ? 12 + Math.random() * 12 : 8 + Math.random() * 11,
+    swayFreq1: 0.42 + Math.random() * 0.5,
+    swayFreq2: 0.8 + Math.random() * 0.6,
     phase: Math.random() * Math.PI * 2,
     rotation: Math.random() * Math.PI * 2,
-    spinSpeed: (Math.random() - 0.5) * 0.6,
-    wobbleFreq: 0.75 + Math.random() * 0.85,
+    spinSpeed: (Math.random() - 0.5) * 0.65,
+    wobbleFreq: 0.8 + Math.random() * 0.8,
     wobblePhase: Math.random() * Math.PI * 2,
-    twinkleFreq: 0.9 + Math.random() * 1.5,
+    twinkleFreq: 1.0 + Math.random() * 1.5,
     twinklePhase: Math.random() * Math.PI * 2,
     baseAlpha,
   };
@@ -296,13 +305,16 @@ const Snowfall = () => {
 
     const syncSize = () => {
       const rect = canvas.getBoundingClientRect();
-      const nextWidth = Math.round(rect.width || window.innerWidth);
-      const nextHeight = Math.round(rect.height || window.innerHeight);
+      const nextWidth = Math.max(1, Math.round(rect.width || window.innerWidth));
+      const nextHeight = Math.max(1, Math.round(rect.height || window.innerHeight));
       const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
 
       if (nextWidth === width && nextHeight === height && nextDpr === dpr) {
         return;
       }
+
+      const prevWidth = width;
+      const prevHeight = height;
 
       width = nextWidth;
       height = nextHeight;
@@ -312,27 +324,46 @@ const Snowfall = () => {
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+      // Rescale existing flakes smoothly when switching desktop <-> mobile/iPad or resizing
+      if (prevWidth > 0 && prevHeight > 0 && flakes.length > 0) {
+        const scaleX = width / prevWidth;
+        const scaleY = height / prevHeight;
+        for (let i = 0; i < flakes.length; i++) {
+          flakes[i].x = ((flakes[i].x * scaleX) % width + width) % width;
+          flakes[i].y = ((flakes[i].y * scaleY) % height + height) % height;
+        }
+      }
+
       const targetCount = getFlakeCount(width);
-      if (flakes.length < targetCount) {
-        while (flakes.length < targetCount) {
-          flakes.push(createFlake(width, height, true));
+      if (flakes.length === 0) {
+        for (let i = 0; i < targetCount; i++) {
+          flakes.push(createFlake(width, height, i, targetCount, true));
+        }
+      } else if (flakes.length < targetCount) {
+        const startIdx = flakes.length;
+        for (let i = startIdx; i < targetCount; i++) {
+          flakes.push(createFlake(width, height, i, targetCount, true));
         }
       } else if (flakes.length > targetCount) {
         flakes.length = targetCount;
+        // Re-spread trimmed set so mobile doesn't retain stale gaps
+        for (let i = 0; i < flakes.length; i++) {
+          flakes[i].x = ((i + Math.random()) / flakes.length) * width;
+        }
       }
     };
 
     const drawFrame = (now) => {
       const rawDt = (now - lastTime) / 1000;
       lastTime = now;
-      const motionScale = reducedMotionQuery.matches ? 0.5 : 1;
+      const motionScale = reducedMotionQuery.matches ? 0.65 : 1;
       const dt = Math.min(Math.max(rawDt, 0), 0.05) * motionScale;
       elapsed += dt;
 
       ctx.clearRect(0, 0, width, height);
 
-      const globalWind = Math.sin(elapsed * 0.16) * 8 + Math.cos(elapsed * 0.07) * 4;
-      const fadeZone = Math.min(36, height * 0.06);
+      const globalWind = Math.sin(elapsed * 0.18) * 6 + Math.cos(elapsed * 0.09) * 3;
+      const fadeZone = Math.min(34, height * 0.055);
 
       pointer.vx *= Math.pow(0.06, dt);
 
@@ -357,18 +388,18 @@ const Snowfall = () => {
 
         f.vx *= Math.pow(0.18, dt);
         f.y += f.speedY * dt;
-        f.x += (f.driftX + globalWind * f.depth + flutter * 0.4 + f.vx) * dt;
+        f.x += (f.driftX + globalWind * f.depth + flutter * 0.45 + f.vx) * dt;
         f.rotation += f.spinSpeed * dt;
 
         if (f.y - f.radius > height + 12) {
-          f.y = -f.radius - Math.random() * 20;
+          f.y = -f.radius - Math.random() * 18;
           f.x = Math.random() * width;
           f.vx = 0;
         }
-        if (f.x - f.radius > width + 24) {
-          f.x = -f.radius - 12;
-        } else if (f.x + f.radius < -24) {
-          f.x = width + f.radius + 12;
+        if (f.x - f.radius > width + 20) {
+          f.x = -f.radius - 10;
+        } else if (f.x + f.radius < -20) {
+          f.x = width + f.radius + 10;
         }
 
         let edgeFade = 1;
@@ -380,8 +411,8 @@ const Snowfall = () => {
 
         const twinkle =
           f.kind === 'micro'
-            ? 0.78 + 0.22 * Math.sin(elapsed * f.twinkleFreq + f.twinklePhase)
-            : 0.88 + 0.12 * Math.sin(elapsed * f.twinkleFreq * 0.6 + f.twinklePhase);
+            ? 0.8 + 0.2 * Math.sin(elapsed * f.twinkleFreq + f.twinklePhase)
+            : 0.9 + 0.1 * Math.sin(elapsed * f.twinkleFreq * 0.6 + f.twinklePhase);
 
         const alpha = f.baseAlpha * edgeFade * twinkle;
         if (alpha <= 0.01) continue;
@@ -397,7 +428,7 @@ const Snowfall = () => {
         ctx.globalAlpha = alpha;
 
         if (isShapedFlake) {
-          const tiltScale = 0.8 + 0.2 * Math.cos(elapsed * f.wobbleFreq + f.wobblePhase);
+          const tiltScale = 0.82 + 0.18 * Math.cos(elapsed * f.wobbleFreq + f.wobblePhase);
           ctx.save();
           ctx.translate(f.x, f.y);
           ctx.rotate(f.rotation);
@@ -433,6 +464,12 @@ const Snowfall = () => {
     syncSize();
     startLoop();
 
+    let resizeObserver = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(syncSize);
+      resizeObserver.observe(canvas);
+    }
+
     window.addEventListener('resize', syncSize);
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', syncSize);
@@ -445,6 +482,7 @@ const Snowfall = () => {
 
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (resizeObserver) resizeObserver.disconnect();
       window.removeEventListener('resize', syncSize);
       if (window.visualViewport) {
         window.visualViewport.removeEventListener('resize', syncSize);
